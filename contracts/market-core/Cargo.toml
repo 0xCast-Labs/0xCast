@@ -1,0 +1,12 @@
+[package]
+name = "market-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+shared = { workspace = true }

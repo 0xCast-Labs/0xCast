@@ -1,0 +1,27 @@
+name: 0xCast CI
+
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Stellar CLI
+        run: cargo install stellar-cli
+      - name: Build contracts
+        run: stellar contract build
+      - name: Run tests
+        run: cargo test --all
+      - name: Check formatting
+        run: cargo fmt --all --check
+      - name: Clippy lints
+        run: cargo clippy --all -- -D warnings
+
+  deploy-testnet:
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Testnet
+        run: ./scripts/deploy-testnet.sh

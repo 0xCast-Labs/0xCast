@@ -1,0 +1,22 @@
+[workspace]
+members = [
+  "contracts/market-core",
+  "contracts/market-multi",
+  "contracts/liquidity-pool",
+  "contracts/liquidity-rewards",
+  "contracts/governance-token",
+  "contracts/governance-core",
+  "contracts/oracle-integration",
+  "contracts/oracle-reputation",
+  "libs/shared",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.1.0"
+
+[workspace.dependencies]
+soroban-sdk = "*"
+shared = { path = "libs/shared" }

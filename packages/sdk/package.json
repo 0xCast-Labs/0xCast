@@ -1,0 +1,20 @@
+{
+  "name": "@0xcast/sdk",
+  "version": "0.1.0",
+  "description": "0xCast TypeScript SDK scaffold for Soroban contracts",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "echo \"Add SDK tests\""
+  },
+  "peerDependencies": {
+    "@stellar/freighter-api": "^2.0.0",
+    "@stellar/stellar-sdk": "^12.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
